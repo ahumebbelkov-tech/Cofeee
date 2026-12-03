@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Specialty Coffee & Liquid Roastery 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #07070a;
+      --text-main: #f5f5f7;
+      --text-muted: rgba(245, 245, 247, 0.65);
+      --accent-amber: #ff9e44;
+      --accent-violet: #9d50bb;
+      --accent-cyan: #38ef7d;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-hover: rgba(255, 255, 255, 0.085);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.35);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ================= LIQUID AMBIENT BACKGROUND ================= */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #16121e 0%, #07070a 70%);
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.65;
+      mix-blend-mode: screen;
+      animation: morphFloat 18s ease-in-out infinite alternate;
+      will-change: transform, border-radius;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, #ff7b29 0%, #c84b31 60%, transparent 100%);
+      top: -10%;
+      left: -8%;
+      animation-duration: 20s;
+    }
+
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #6e45e2 0%, #88d3ce 70%, transparent 100%);
+      top: 35%;
+      right: -12%;
+      animation-duration: 24s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, #d97724 0%, #4a1c40 70%, transparent 100%);
+      bottom: -10%;
+      left: 22%;
+      animation-duration: 22s;
+      animation-delay: -10s;
+    }
+
+    @keyframes morphFloat {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      }
+      50% {
+        transform: translate(60px, 40px) scale(1.12) rotate(120deg);
+        border-radius: 68% 32% 40% 60% / 60% 35% 65% 40%;
+      }
+      100% {
+        transform: translate(-40px, 80px) scale(0.95) rotate(240deg);
+        border-radius: 35% 65% 55% 45% / 35% 60% 40% 65%;
+      }
+    }
+
+    /* Тонкий шум для тактильности стекла */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ================= LIQUID GLASS MATERIAL ================= */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px 0 var(--glass-highlight),
+        inset 0 -1px 2px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease;
+      overflow: hidden;
+    }
+
+    /* Интерактивный блик при наведении курсора */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.14),
+        transparent 40%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .liquid-glass:hover::before {
+      opacity: 1;
+    }
+
+    .liquid-glass:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.5),
+        inset 0 0 24px rgba(255, 158, 68, 0.08);
+    }
+
+    /* ================= NAVIGATION (FLOATING DOCK) ================= */
+    header {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(92%, 960px);
+    }
+
+    .nav-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 10px 24px;
+      border-radius: var(--radius-pill);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-drop {
+      width: 14px;
+      height: 14px;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #ff9e44, #ff5e62);
+      box-shadow: 0 0 14px rgba(255, 158, 68, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .cart-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-trigger:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+
+    .cart-badge {
+      background: linear-gradient(135deg, #ff9e44, #ff5e62);
+      color: #07070a;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ================= LAYOUT & HERO ================= */
+    main {
+      width: min(92%, 1200px);
+      margin: 0 auto;
+      padding-top: 140px;
+      padding-bottom: 100px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 78vh;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 10px var(--accent-amber);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.4; }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.55) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-liquid-primary {
+      position: relative;
+      padding: 16px 32px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #ffb067 0%, #ff7b29 50%, #d94e34 100%);
+      color: #09090b;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow:
+        0 12px 30px -6px rgba(255, 123, 41, 0.55),
+        inset 0 2px 2px rgba(255, 255, 255, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .btn-liquid-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 20px 40px -8px rgba(255, 123, 41, 0.75),
+        inset 0 2px 3px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-liquid-secondary {
+      padding: 16px 30px;
+      border-radius: var(--radius-pill);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    /* Hero 3D Liquid Capsule Card */
+    .hero-showcase {
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform-style: preserve-3d;
+    }
+
+    .liquid-cup-visual {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 10px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Жидкая сфера / капсула напитка */
+    .espresso-blob {
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle at 30% 30%, #ffd194 0%, #c86d2d 42%, #3a170b 85%, #1a0904 100%);
+      box-shadow:
+        inset -16px -16px 32px rgba(0, 0, 0, 0.75),
+        inset 12px 12px 24px rgba(255, 224, 178, 0.65),
+        0 25px 50px rgba(200, 109, 45, 0.35);
+      animation: liquidBlob 9s ease-in-out infinite;
+      position: relative;
+    }
+
+    .espresso-blob::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 34px;
+      width: 54px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      filter: blur(4px);
+      transform: rotate(-28deg);
+    }
+
+    @keyframes liquidBlob {
+      0%, 100% { border-radius: 54% 46% 42% 58% / 60% 48% 52% 40%; transform: translateY(0px); }
+      33% { border-radius: 40% 60% 58% 42% / 44% 58% 42% 56%; transform: translateY(-10px); }
+      66% { border-radius: 62% 38% 46% 54% / 52% 40% 60% 48%; transform: translateY(6px); }
+    }
+
+    .glass-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .showcase-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    /* ================= SECTIONS & BENTO GRID ================= */
+    section {
+      margin-top: 120px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Menu Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .drink-card {
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+    }
+
+    .drink-badge {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent-amber);
+      margin-bottom: 18px;
+    }
+
+    .drink-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .drink-notes {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .drink-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drink-price {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .add-btn:hover {
+      background: var(--accent-amber);
+      color: #07070a;
+      border-color: var(--accent-amber);
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    /* ================= BENTO EXPERIENCE ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-xl);
+      padding: 34px;
+    }
+
+    .bento-large {
+      grid-column: span 7;
+    }
+
+    .bento-medium {
+      grid-column: span 5;
+    }
+
+    .bento-third {
+      grid-column: span 4;
+    }
+
+    .bento-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffb067, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    /* ================= RESERVATION BAR ================= */
+    .booking-panel {
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .glass-input {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent-amber);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .booking-form .full-width {
+      grid-column: span 2;
+    }
+
+    /* ================= CART DRAWER (LIQUID SHEET) ================= */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .cart-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: min(420px, calc(100vw - 32px));
+      border-radius: var(--radius-xl);
+      z-index: 210;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(115%);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .close-cart {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-footer {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    /* ================= SCROLL REVEAL ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .booking-panel {
+        grid-template-columns: 1fr;
+      }
+      .bento-large, .bento-medium, .bento-third {
+        grid-column: span 12;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Жидкий градиентный фон -->
+  <div class="ambient-canvas">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
+  <div class="noise-overlay"></div>
+
+  <!-- Плавающая навигация Liquid Dock -->
+  <header>
+    <nav class="nav-dock liquid-glass">
+      <a href="#" class="logo">
+        <span class="logo-drop"></span>
+        AURA // 26
+      </a>
+      <ul class="nav-links">
+        <li><a href="#menu">Карта вкусов</a></li>
+        <li><a href="#lab">Лаборатория</a></li>
+        <li><a href="#booking">Бронь стола</a></li>
+      </ul>
+      <button class="cart-trigger" id="openCartBtn">
+        <span>Заказ</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="margin-top: 0;">
+      <div class="reveal">
+        <div class="pill-tag liquid-glass">
+          <span class="pulse-dot"></span>
+          <span>Микрообжарка нового поколения • 2026</span>
+        </div>
+        <h1>Кофе в форме жидкого света.</h1>
+        <p class="hero-desc">
+          Экспериментальная спешелти-кофейня, где крио-экстракция, авторская ферментация и архитектура чистого стекла превращают каждую чашку в сенсорный ритуал.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-liquid-primary">Выбрать напиток</a>
+          <a href="#lab" class="btn-liquid-secondary liquid-glass">О технологии</a>
+        </div>
+      </div>
+
+      <!-- Интерактивная 3D карточка -->
+      <div class="hero-showcase liquid-glass tilt-card reveal">
+        <span style="font-size: 0.8rem; color: var(--accent-amber); letter-spacing: 0.1em; text-transform: uppercase;">
+          Signature Drop №04
+        </span>
+        <div class="liquid-cup-visual">
+          <div class="glass-ring"></div>
+          <div class="espresso-blob"></div>
+        </div>
+        <h3 style="font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-bottom: 6px;">
+          Nitro Amber Geisha
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+          Бергамот • Белый персик • Кристальная карамель
+        </p>
+        <div class="showcase-meta">
+          <span style="color: var(--text-muted);">Экстракция: 4°C / 18ч</span>
+          <strong style="font-size: 1.15rem; color: var(--accent-amber);">490 ₽</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+      <div class="section-head reveal">
+        <div>
+          <span style="color: var(--accent-amber); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;">
+            Сезонный дроп
+          </span>
+          <h2>Карта напитков</h2>
+        </div>
+
+        <div class="filter-pills liquid-glass">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="signature">Авторские</button>
+          <button class="filter-btn" data-filter="filter">Фильтр</button>
+          <button class="filter-btn" data-filter="cold">Cold Brew</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Карточки генерируются через JS -->
+      </div>
+    </section>
+
+    <!-- BENTO LAB SECTION -->
+    <section id="lab">
+      <div class="section-head reveal">
+        <div>
+          <span style="color: var(--accent-amber); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;">
+            Философия 2026
+          </span>
+          <h2>Пространство и вкус</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-large liquid-glass tilt-card reveal">
+          <h3>Крио-ферментация зерна</h3>
+          <p>
+            Мы работаем напрямую с микролотами Колумбии и Эфиопии. Зерно проходит контролируемую анаэробную ферментацию при пониженных температурах, сохраняя кристальную кислотность и шелковистую текстуру без горечи.
+          </p>
+        </div>
+
+        <div class="bento-card bento-medium liquid-glass tilt-card reveal">
+          <div class="stat-number">93.4°C</div>
+          <h3>Точность до десятой градуса</h3>
+          <p>
+            Вода проходит 5-ступенчатую реминерализацию под каждый конкретный лот обжарки.
+          </p>
+        </div>
+
+        <div class="bento-card bento-third liquid-glass tilt-card reveal">
+          <h3>Акустика тишины</h3>
+          <p>Звукопоглощающие стеклянные панели создают камерную атмосферу для фокуса и отдыха.</p>
+        </div>
+
+        <div class="bento-card bento-third liquid-glass tilt-card reveal">
+          <h3>Zero-Waste бар</h3>
+          <p>Из кофейного жмыха мы изготавливаем био-стаканы и ароматические свечи.</p>
+        </div>
+
+        <div class="bento-card bento-third liquid-glass tilt-card reveal">
+          <h3>Ночной режим</h3>
+          <p>После 19:00 подаём безалкогольные кофейные эликсиры с адаптогенами.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="booking">
+      <div class="booking-panel liquid-glass reveal">
+        <div>
+          <span style="color: var(--accent-amber); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;">
+            Каппинг и столы
+          </span>
+          <h2 style="margin: 10px 0 16px;">Забронировать место у брю-бара</h2>
+          <p style="color: var(--text-muted); line-height: 1.6;">
+            Сядьте за контактную стойку из литого стекла, чтобы наблюдать за приготовлением воронки и попробовать редкие микролоты.
+          </p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <input type="text" class="glass-input" placeholder="Ваше имя" required />
+          <input type="tel" class="glass-input" placeholder="+7 (999) 000-00-00" required />
+          <input type="time" class="glass-input" value="18:30" required />
+          <select class="glass-input">
+            <option value="2">2 гостя</option>
+            <option value="1">1 гость</option>
+            <option value="4">4 гостя</option>
+          </select>
+          <button type="submit" class="btn-liquid-primary full-width" id="bookingSubmit">
+            Подтвердить бронь
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AURA ROASTERY • Москва, Столешников переулок, 14 • Ежедневно 08:00 — 23:00
+  </footer>
+
+  <!-- DRAWER КОРЗИНЫ -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer liquid-glass" id="cartDrawer">
+    <div class="cart-header">
+      <h3 style="font-family: 'Syne', sans-serif;">Ваш предзаказ</h3>
+      <button class="close-cart" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">
+        Корзина пока пуста. Добавьте напиток из карты вкусов.
+      </p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Итого</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+      <button class="btn-liquid-primary" style="width: 100%;" id="checkoutBtn">
+        Оформить к выдаче
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // 1. Данные меню
+    const drinks = [
+      {
+        id: 1,
+        name: "Liquid Velvet Flat",
+        category: "signature",
+        tag: "Хит 2026",
+        notes: "Двойной ристретто на эфиопском зерне, овсяное молоко крио-взбивания и капля боба тонка.",
+        price: 420
+      },
+      {
+        id: 2,
+        name: "Glass Tonic Yuzu",
+        category: "cold",
+        tag: "Освежающий",
+        notes: "Кристально чистый колд-брю, японский юдзу, розмарин и игристый тоник ручной работы.",
+        price: 460
+      },
+      {
+        id: 3,
+        name: "V60 Panama Geisha",
+        category: "filter",
+        tag: "Микролот",
+        notes: "Ручное заваривание. Ноты жасмина, белого персика, бергамота и цветочного мёда.",
+        price: 580
+      },
+      {
+        id: 4,
+        name: "Smoked Caramel Cortado",
+        category: "signature",
+        tag: "Авторский",
+        notes: "Эспрессо тёмного янтаря, тёплое молоко и солёная карамель, окуренная вишнёвой щепой.",
+        price: 390
+      },
+      {
+        id: 5,
+        name: "Nitro Cloud Cold Brew",
+        category: "cold",
+        tag: "Азот",
+        notes: "18-часовая экстракция, насыщенная азотом для плотной сливочной пенки без добавления молока.",
+        price: 440
+      },
+      {
+        id: 6,
+        name: "Aeropress Kenya AA",
+        category: "filter",
+        tag: "Яркий",
+        notes: "Сочный профиль чёрной смородины, красного грейпфрута и тростникового сахара.",
+        price: 410
+      }
+    ];
+
+    let cart = [];
+
+    // 2. Рендер карточек меню
+    const menuGrid = document.getElementById('menuGrid');
+
+    function renderMenu(filter = 'all') {
+      const filtered = filter === 'all' ? drinks : drinks.filter(d => d.category === filter);
+      menuGrid.innerHTML = filtered.map(item => `
+        <article class="drink-card liquid-glass tilt-card">
+          <div>
+            <span class="drink-badge">${item.tag}</span>
+            <h3 class="drink-title">${item.name}</h3>
+            <p class="drink-notes">${item.notes}</p>
+          </div>
+          <div class="drink-footer">
+            <span class="drink-price">${item.price} ₽</span>
+            <button class="add-btn" onclick="addToCart(${item.id})" aria-label="Добавить">+</button>
+          </div>
+        </article>
+      `).join('');
+      attachLiquidEffects();
+    }
+
+    // Фильтрация
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    // 3. Корзина
+    function addToCart(id) {
+      const drink = drinks.find(d => d.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...drink, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const itemsContainer = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} ₽`;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Корзина пока пуста.</p>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight: 600;">${item.name}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">${item.qty} × ${item.price} ₽</div>
+          </div>
+          <button onclick="removeFromCart(${item.id})" style="background:none; border:none; color:#ff7b29; cursor:pointer; font-size:0.9rem;">
+            Удалить
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Управление шторкой корзины
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+
+    document.getElementById('openCartBtn').onclick = () => {
+      cartDrawer.classList.add('open');
+      cartBackdrop.classList.add('open');
+    };
+
+    const closeCart = () => {
+      cartDrawer.classList.remove('open');
+      cartBackdrop.classList.remove('open');
+    };
+
+    document.getElementById('closeCartBtn').onclick = closeCart;
+    cartBackdrop.onclick = closeCart;
+
+    document.getElementById('checkoutBtn').onclick = () => {
+      if (!cart.length) return;
+      alert('Заказ принят в брю-бар! Будет готов через 7 минут.');
+      cart = [];
+      updateCartUI();
+      closeCart();
+    };
+
+    // Бронирование
+    document.getElementById('bookingForm').onsubmit = (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('bookingSubmit');
+      btn.textContent = 'Стол забронирован ✓';
+      setTimeout(() => {
+        btn.textContent = 'Подтвердить бронь';
+        e.target.reset();
+      }, 3000);
+    };
+
+    // 4. Физика бликов Liquid Glass и лёгкий 3D-наклон
+    function attachLiquidEffects() {
+      document.querySelectorAll('.liquid-glass').forEach(el => {
+        el.onmousemove = (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          el.style.setProperty('--mouse-x', `${x}px`);
+          el.style.setProperty('--mouse-y', `${y}px`);
+
+          if (el.classList.contains('tilt-card')) {
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4;
+            const rotateY = ((x - centerX) / centerX) * 4;
+            el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          }
+        };
+
+        el.onmouseleave = () => {
+          if (el.classList.contains('tilt-card')) {
+            el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+          }
+        };
+      });
+    }
+
+    // 5. Плавное появление при скролле
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Инициализация
+    renderMenu();
+    attachLiquidEffects();
+  </script>
+</body>
+</html>
